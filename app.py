@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 
 app = Flask(__name__)
 
@@ -9,7 +9,7 @@ def show_profile():
         'status': "Banned",
         'post_count': 100
     }
-    return f"<h1>{new_user['username']}</h1><p>Status: {new_user['status']}</p><p>Post Count: {new_user['post_count']}</p>"
+    return render_template('profile.html', user=new_user)
 
 if __name__ == '__main__':
     app.run(debug=True)
