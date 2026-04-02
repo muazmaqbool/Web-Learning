@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Edit User</title>
+    </head>
+    <body>
+        <h1>Editing: {{ user.username }}</h1>
+        <form method="POST">
+            <label>Update Status</label>
+            <input type="text" name="update_status" value="{{  user.status }}" required>
+            <br><br>
+
+            <label>Update Post Count</label>
+            <input type="text" name="update_posts" value="{{  user.post_count }}" required>
+            <br><br>
+
+            <button type="submit">Submit</button>
+        </form>
+    </body>
+</html>

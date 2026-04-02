@@ -2,18 +2,29 @@
 
 <html>
     <head>
-        <title>User Profile</title>
+        <title>User Directory</title>
     </head>
     <body>
-        <h1>{{ user.username }}</h1>
-        <p>{{ user.status }}</p>
-        <p>{{ user.post_count }}</p>
+        <h1>User Directory</h1>
+
+        <ul>
+            {% for u in users %}
+                <li>
+                    <strong>{{ u.username }}</strong> - Status: {{ u.status }} (Post Count: {{ u.post_count }})
+
+                    <a href = "{{ url_for('update_user', id=u.id) }}" style="color: blue;margin-left:10px">Edit</a>
+
+                    <a href="{{ url_for('delete_user', id=u.id) }}" style="color: red; margin-left: 10px;">Delete</a>
+                </li>
+            {% endfor %}
+        </ul>
 
         <hr>
 
+        <h3>Add a new user</h3>
         <form method="POST">
-            <input type="text" name="new_status" placeholder="Enter new status: ">
-            <button type="submit">Update Status</button>
+            <input type="text" name="new_username" placeholder="Enter username:" required>
+            <button type="submit">Create User</button>
         </form>
     </body>
 </html>
